@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 from flask import Flask, request, jsonify
@@ -69,9 +70,10 @@ def predict():
 
     except Exception as e:
         print("Error in /predict:", e)  # Print error for debugging
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'Prediction failed'}), 500
 
 
 if __name__ == '__main__':
     print("🚀 Starting Flask app...")
-    app.run(debug=True)
+    debug_mode = os.getenv('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug_mode)
